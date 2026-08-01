@@ -1,0 +1,89 @@
+/* ============================================================
+   darkmode.css — Dark theme variable overrides
+   ============================================================ */
+
+[data-theme="dark"] {
+  --bg:           #0a0f1a;
+  --surface:      #111827;
+  --surface-2:    #1a2234;
+  --border:       #1e293b;
+  --border-strong:#334155;
+  --text:         #e2e8f0;
+  --text-muted:   #94a3b8;
+  --text-sub:     #64748b;
+  --accent:       #3b82f6;
+  --accent-hover: #2563eb;
+  --accent-lt:    #0c1a33;
+  --accent-bd:    #1e3a5f;
+  --accent-2:     #a78bfa;
+  --header-bg:    #060d1a;
+  --header-text:  #e2e8f0;
+  --bubble-bot:   #131c2d;
+  --input-bg:     #0f172a;
+  --shadow-sm:    0 1px 2px rgba(0,0,0,0.3);
+  --shadow:       0 2px 8px rgba(0,0,0,0.4);
+  --shadow-lg:    0 6px 32px rgba(0,0,0,0.5);
+  --rag-color:    #38bdf8;
+  --rag-bg:       #0c1e2f;
+  --rag-border:   #0369a1;
+  --success:      #4ade80;
+  --success-bg:   #052e16;
+  --warn:         #fbbf24;
+  --warn-bg:      #1c1007;
+  --warn-border:  #78350f;
+  --danger:       #f87171;
+  --danger-bg:    #1c0404;
+  --danger-border:#7f1d1d;
+}
+
+/* Dark-specific overrides for elements that don't automatically inherit */
+[data-theme="dark"] .doc-table th {
+  background: #1a2a40;
+  color: #7ebaff;
+  border-color: #2a4060;
+}
+
+[data-theme="dark"] .doc-table td {
+  border-color: #1e293b;
+}
+
+[data-theme="dark"] .doc-table tr:nth-child(even) td {
+  background: #0f1a2a;
+}
+
+[data-theme="dark"] .doc-preview table th {
+  background: #1a2a40;
+  color: #7ebaff;
+  border-color: #2a4060;
+}
+
+[data-theme="dark"] .doc-preview table td {
+  border-color: #1e293b;
+}
+
+[data-theme="dark"] .doc-preview table tr:nth-child(even) td {
+  background: #0f1a2a;
+}
+
+[data-theme="dark"] .source-card {
+  background: #0f1a2a;
+  border-color: #1e3a5f;
+}
+
+[data-theme="dark"] .source-card-header {
+  background: #0c1628;
+}
+
+[data-theme="dark"] .evidence-panel {
+  background: #0c1628;
+  border-color: #1e3a5f;
+}
+
+[data-theme="dark"] .thinking-bar {
+  background: #130c24;
+  border-color: #3b1d8a;
+}
+
+[data-theme="dark"] .thinking-text {
+  color: #a78bfa;
+}

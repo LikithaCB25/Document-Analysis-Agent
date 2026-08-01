@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Document Analysis AI Assistant</title>
+
+  <!-- ── Stylesheets ───────────────────────────────────────── -->
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/darkmode.css" />
+  <link rel="stylesheet" href="css/sidebar.css" />
+  <link rel="stylesheet" href="css/upload.css" />
+  <link rel="stylesheet" href="css/chat.css" />
+  <link rel="stylesheet" href="css/report.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+
+  <!-- ── Parser CDN libraries ─────────────────────────────── -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
+  <!-- ── Configure PDF.js worker ──────────────────────────── -->
+  <script>
+    if (typeof pdfjsLib !== 'undefined') {
+      pdfjsLib.GlobalWorkerOptions.workerSrc =
+        'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    }
+  </script>
+</head>
+<body>
+
+<!-- ── Drag-drop overlay ─────────────────────────────────────── -->
+<div class="drop-overlay" id="dropOverlay">
+  <div class="drop-overlay-inner">
+    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+      <polyline points="17 8 12 3 7 8"/>
+      <line x1="12" y1="3" x2="12" y2="15"/>
+    </svg>
+    <span>Drop documents to upload</span>
+  </div>
+</div>
+
+<!-- ── Hidden print header ───────────────────────────────────── -->
+<div id="printHeader">
+  <h2>Document Analysis AI Assistant</h2>
+  <p id="printMeta"></p>
+</div>
+
+<!-- ── Toast notification ────────────────────────────────────── -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- ════════════════════════════════════════════════════════════
+     HEADER
+     ════════════════════════════════════════════════════════════ -->
+<header class="app-header">
+
+  <!-- Logo -->
+  <div class="header-logo" aria-hidden="true">
+    <svg width="20" height="20" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+      <path d="M9 12h6m-6 4h6m2 4H7a2 2 0 01-2-2V6a2 2 0 012-2h5l5 5v11a2 2 0 01-2 2z"/>
+    </svg>
+  </div>
+
+  <!-- Title -->
+  <div class="header-title">
+    <h1>Document Analysis AI Assistant</h1>
+    <p>Deep analysis &bull; Findings &bull; Summaries &bull; Reports &mdash; strictly from your documents</p>
+  </div>
+
+  <!-- Actions -->
+  <div class="header-actions">
+    <span class="badge badge-mode">Document-Only Mode</span>
+    <span class="badge badge-rag">⚡ RAG Active</span>
+
+    <!-- Dark mode toggle -->
+    <button class="icon-btn" id="darkToggle" title="Toggle dark mode" aria-label="Toggle dark mode">
+      <svg id="darkIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+      </svg>
+    </button>
+  </div>
+
+</header>
+
+<!-- ════════════════════════════════════════════════════════════
+     MAIN LAYOUT
+     ════════════════════════════════════════════════════════════ -->
+<div class="app-layout">
+
+  <!-- ════════════════════════════════════════════════════════
+       SIDEBAR
+       ════════════════════════════════════════════════════════ -->
+  <aside class="app-sidebar" aria-label="Configuration sidebar">
+
+    <!-- ── Knowledge Base ──────────────────────────────── -->
+    <div class="panel">
+      <div class="panel-head">
+        <span class="panel-head-icon">📁</span>
+        Knowledge Base
+      </div>
+      <div class="panel-body">
+        <label class="upload-zone" id="uploadZone" aria-label="Upload documents">
+          <span class="upload-btn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="17 8 12 3 7 8"/>
+              <line x1="12" y1="3" x2="12" y2="15"/>
+            </svg>
+            Upload Documents
+          </span>
+          <p class="upload-hint">PDF &bull; DOCX &bull; XLSX &bull; TXT &bull; MD &bull; CSV &bull; JSON &bull; XML</p>
+          <input
+            type="file"
+            id="fileInput"
+            multiple
+            accept=".pdf,.doc,.docx,.xls,.xlsx,.txt,.md,.csv,.json,.xml,.html"
+            aria-label="Select files to upload"
+          />
+        </label>
+        <p class="upload-hint" style="margin-top:6px">or drag &amp; drop anywhere on the page</p>
+
+        <!-- Parse progress -->
+        <div class="parse-progress" id="parseProgress">
+          <span class="parse-spinner"></span>
+          Parsing document…
+        </div>
+
+        <!-- Document list -->
+        <ul class="doc-list" id="docList" aria-label="Uploaded documents">
+          <li class="no-docs">No documents uploaded</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ── Core Directives ──────────────────────────────── -->
+    <div class="panel">
+      <div class="panel-head">
+        <span class="panel-head-icon">🛡</span>
+        Core Directives
+      </div>
+      <div class="panel-body">
+        <ul class="rule-list">
+          <li class="rule-item"><span class="rule-dot"></span>Document-only analysis — no external knowledge</li>
+          <li class="rule-item"><span class="rule-dot"></span>No assumptions or fabrications</li>
+          <li class="rule-item"><span class="rule-dot"></span>Source attribution on every finding</li>
+          <li class="rule-item"><span class="rule-dot"></span>Explicit gap &amp; conflict reporting</li>
+          <li class="rule-item"><span class="rule-dot"></span>Business-ready, structured output</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ── Report Structure ─────────────────────────────── -->
+    <div class="panel">
+      <div class="panel-head">
+        <span class="panel-head-icon">📋</span>
+        Report Structure
+      </div>
+      <div class="panel-body">
+        <ul class="section-list">
+          <li>Executive Summary</li>
+          <li>Key Findings</li>
+          <li>Root Cause / Core Issue</li>
+          <li>Solutions / Recommendations</li>
+          <li>Preventive Actions</li>
+          <li>Risks &amp; Gaps</li>
+          <li>Supporting Evidence</li>
+          <li>Conclusion</li>
+        </ul>
+      </div>
+    </div>
+
+  </aside><!-- /sidebar -->
+
+  <!-- ════════════════════════════════════════════════════════
+       CHAT PANE
+       ════════════════════════════════════════════════════════ -->
+  <main class="chat-pane" aria-label="Document analysis chat">
+
+    <!-- Chat header -->
+    <div class="chat-header">
+      <div class="chat-header-left">
+        <span class="chat-header-title">Analysis Chat</span>
+        <div class="chat-status-wrap">
+          <span class="chat-header-sub" id="chatStatus">
+            <span class="status-dot offline"></span>Ready — awaiting document upload
+          </span>
+        </div>
+      </div>
+      <div class="chat-header-right">
+        <button class="clear-btn" id="clearChatBtn" title="Clear all messages" aria-label="Clear chat">
+          🗑 Clear Chat
+        </button>
+        <div class="export-all-wrap">
+          <button class="export-all-btn" id="exportAllBtn" title="Export all AI responses" aria-haspopup="true">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            <span>Export All</span>
+            <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"/>
+            </svg>
+          </button>
+          <div class="export-menu" id="exportAllMenu" role="menu">
+            <div class="export-menu-label">Export All Responses As</div>
+            <div class="export-menu-item" id="exportAllPdf" role="menuitem" tabindex="0">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#dc2626" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+              </svg>
+              <span style="color:#dc2626;font-weight:700">PDF</span>
+            </div>
+            <div class="export-menu-item" id="exportAllDocx" role="menuitem" tabindex="0">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1565c0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+              </svg>
+              <span style="color:#1565c0;font-weight:700">Word (.doc)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Messages area -->
+    <div class="messages" id="messages" role="log" aria-live="polite" aria-label="Chat messages">
+      <!-- Welcome message -->
+      <div class="msg bot">
+        <div class="avatar bot" aria-hidden="true">DA</div>
+        <div class="bubble-wrap">
+          <div class="bubble">
+            <div class="report-section-heading">Welcome</div>
+            <p>Hello. I am the <strong>Document Analysis AI Assistant</strong>.</p>
+            <p style="margin-top:8px">
+              I analyze <strong>PDF, DOCX, XLSX, TXT, CSV, Markdown, JSON, XML</strong> files
+              directly in your browser — nothing leaves your machine.
+            </p>
+            <p style="margin-top:8px">
+              I use a <strong>RAG (Retrieval-Augmented Generation)</strong> pipeline to automatically
+              select the most relevant document and retrieve only the passages that answer your
+              question — delivering concise, business-friendly explanations, never raw document text.
+            </p>
+            <p style="margin-top:8px">
+              Hover any AI response to reveal the <strong>export toolbar</strong> (PDF &bull; Word &bull; Copy).
+              Use <strong>Export All</strong> to export the full session.
+            </p>
+            <ol style="margin:12px 0 0 20px;font-size:12.5px;line-height:1.9">
+              <li>Upload one or more documents using the <strong>Knowledge Base</strong> panel.</li>
+              <li>Ask a question or click a suggestion chip — the assistant automatically selects the right document.</li>
+              <li>Export any response to <strong>PDF</strong> or <strong>Word</strong> with the per-message toolbar.</li>
+            </ol>
+            <div style="margin-top:12px" class="tag tag-warn">
+              ⚠ No documents uploaded yet — upload required before analysis can begin
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Suggestion chips -->
+    <div class="chips-bar" id="chips" role="list" aria-label="Suggestion prompts">
+      <span class="chip" role="listitem" data-q="Summarize the uploaded document">📄 Summarize</span>
+      <span class="chip" role="listitem" data-q="Identify all key findings from the document">🔍 Key Findings</span>
+      <span class="chip" role="listitem" data-q="Generate a full structured analysis report">📋 Full Report</span>
+      <span class="chip" role="listitem" data-q="What solutions or recommendations are documented?">✅ Solutions</span>
+      <span class="chip" role="listitem" data-q="List all preventive actions from the document">🛡 Preventive Actions</span>
+      <span class="chip" role="listitem" data-q="What risks or gaps are mentioned?">⚠ Risks &amp; Gaps</span>
+      <span class="chip" role="listitem" data-q="Compare all uploaded documents and identify agreements and contradictions">⚖ Compare Documents</span>
+      <span class="chip" role="listitem" data-q="Extract all supporting evidence and direct quotes">📑 Evidence</span>
+    </div>
+
+    <!-- Input bar -->
+    <div class="input-bar">
+      <div class="input-wrap">
+        <textarea
+          id="inputField"
+          class="input-field"
+          placeholder="Ask a question about your uploaded documents… (Enter to send, Shift+Enter for new line)"
+          rows="1"
+          aria-label="Type your question"
+          aria-multiline="true"
+        ></textarea>
+        <span class="input-char-count" id="charCount" aria-hidden="true"></span>
+      </div>
+      <button class="send-btn" id="sendBtn" aria-label="Send message">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="22" y1="2" x2="11" y2="13"/>
+          <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+        </svg>
+        <span>Send</span>
+      </button>
+    </div>
+
+  </main><!-- /chat-pane -->
+
+</div><!-- /app-layout -->
+
+<!-- ── Footer ─────────────────────────────────────────────────── -->
+<footer class="app-footer">
+  <p>
+    Document Analysis AI Assistant &nbsp;&mdash;&nbsp;
+    Strictly document-based analysis &nbsp;&mdash;&nbsp;
+    Built with IBM Bob &nbsp;&bull;&nbsp;
+    Drag &amp; drop files &bull; Export PDF &amp; Word
+  </p>
+</footer>
+
+<!-- ════════════════════════════════════════════════════════════
+     APPLICATION SCRIPTS — loaded as classic scripts in dependency order.
+     No ES module imports needed. Works on file:// and http:// equally.
+     ════════════════════════════════════════════════════════════ -->
+<script src="js/config.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/debugger.js"></script>
+<script src="js/sourceAttribution.js"></script>
+<script src="js/responseFormatter.js"></script>
+<script src="js/promptBuilder.js"></script>
+<script src="js/apiClient.js"></script>
+<script src="js/retrieval.js"></script>
+<script src="js/ragEngine.js"></script>
+<script src="js/documentManager.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/exportPdf.js"></script>
+<script src="js/exportWord.js"></script>
+<script src="js/exportService.js"></script>
+<script src="parsers/textParser.js"></script>
+<script src="parsers/csvParser.js"></script>
+<script src="parsers/pdfParser.js"></script>
+<script src="parsers/docxParser.js"></script>
+<script src="parsers/excelParser.js"></script>
+<script src="js/upload.js"></script>
+<script src="js/chat.js"></script>
+<script src="js/darkMode.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+</html>

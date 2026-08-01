@@ -1,0 +1,9 @@
+{
+  "name": "document-analysis-assistant",
+  "version": "1.0.0",
+  "description": "Document Analysis AI Assistant — static ES-module app",
+  "scripts": {
+    "start": "npx --yes serve . --listen 3000"
+  },
+  "private": true
+}

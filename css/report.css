@@ -1,0 +1,509 @@
+/* ============================================================
+   report.css — Report sections, tables, source cards,
+                evidence panels, badges, blockquotes
+   ============================================================ */
+
+/* ── Report section heading ──────────────────────────────── */
+.report-section-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 14px 0 8px 0;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  border-bottom: 1.5px solid var(--accent-bd);
+  padding-bottom: 5px;
+}
+
+.report-section-heading:first-child {
+  margin-top: 0;
+}
+
+/* ── Structured answer section labels (Answer / Explanation / Evidence / Confidence) */
+.report-answer-label {
+  display: block;
+  margin: 14px 0 4px 0;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-sub);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.report-answer-label:first-child {
+  margin-top: 4px;
+}
+
+/* ── Report tables ────────────────────────────────────────── */
+.report-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 10px 0;
+  font-size: 12.5px;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.report-table th {
+  background: var(--accent-lt);
+  color: var(--accent);
+  text-align: left;
+  padding: 7px 12px;
+  border: 1px solid var(--accent-bd);
+  font-weight: 700;
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.report-table td {
+  padding: 7px 12px;
+  border: 1px solid var(--border);
+  vertical-align: top;
+  line-height: 1.55;
+}
+
+.report-table tr:nth-child(even) td {
+  background: var(--surface-2);
+}
+
+.report-table tr:hover td {
+  background: var(--accent-lt);
+  transition: background var(--transition);
+}
+
+/* ── Document-sourced tables ─────────────────────────────── */
+.doc-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0;
+  font-size: 12.5px;
+}
+
+.doc-table th {
+  background: #eff6ff;
+  color: #1e40af;
+  text-align: left;
+  padding: 7px 12px;
+  border: 1px solid #bfdbfe;
+  font-weight: 700;
+}
+
+.doc-table td {
+  padding: 7px 12px;
+  border: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.doc-table tr:nth-child(even) td {
+  background: var(--surface-2);
+}
+
+/* ── Document preview ─────────────────────────────────────── */
+.doc-preview {
+  margin-top: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  max-height: 340px;
+  overflow-y: auto;
+  background: var(--surface-2);
+  scrollbar-width: thin;
+}
+
+.doc-preview table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 8px 0;
+  font-size: 12.5px;
+}
+
+.doc-preview table th,
+.doc-preview table thead td {
+  background: #eff6ff;
+  color: #1e40af;
+  text-align: left;
+  padding: 7px 11px;
+  border: 1px solid #bfdbfe;
+  font-weight: 700;
+}
+
+.doc-preview table td {
+  padding: 6px 11px;
+  border: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.doc-preview table tr:nth-child(even) td {
+  background: var(--bg);
+}
+
+.doc-preview h1,
+.doc-preview h2,
+.doc-preview h3,
+.doc-preview h4 {
+  margin: 10px 0 4px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.doc-preview p {
+  margin: 4px 0;
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+.doc-preview ul,
+.doc-preview ol {
+  margin: 4px 0 4px 18px;
+  font-size: 12.5px;
+}
+
+.doc-preview-label {
+  font-size: 10.5px;
+  color: var(--text-sub);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 8px;
+}
+
+/* ── Source cards ─────────────────────────────────────────── */
+.source-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.source-card {
+  background: var(--accent-lt);
+  border: 1px solid var(--accent-bd);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  font-size: 12px;
+}
+
+.source-card-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  background: var(--accent-lt);
+  border-bottom: 1px solid var(--accent-bd);
+  cursor: pointer;
+  user-select: none;
+}
+
+.source-card-icon {
+  font-size: 13px;
+  flex-shrink: 0;
+}
+
+.source-card-filename {
+  font-weight: 700;
+  color: var(--accent);
+  flex: 1;
+  font-size: 12px;
+}
+
+.source-card-toggle {
+  font-size: 11px;
+  color: var(--text-sub);
+  transition: transform var(--transition);
+}
+
+.source-card.expanded .source-card-toggle {
+  transform: rotate(180deg);
+}
+
+.source-card-body {
+  display: none;
+  padding: 10px 12px;
+  gap: 6px;
+  flex-direction: column;
+}
+
+.source-card.expanded .source-card-body {
+  display: flex;
+}
+
+.source-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+.source-line-label {
+  font-weight: 600;
+  color: var(--text-sub);
+  min-width: 56px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.source-line-value {
+  color: var(--text);
+}
+
+/* ── Inline source tag (compact) ─────────────────────────── */
+.source-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10.5px;
+  color: var(--text-sub);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 2px 8px;
+  margin: 3px 2px 0 0;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+/* ── Evidence expandable panel ───────────────────────────── */
+.evidence-panel {
+  background: var(--accent-lt);
+  border: 1px solid var(--accent-bd);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  margin-top: 10px;
+}
+
+.evidence-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  cursor: pointer;
+  user-select: none;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.evidence-panel-body {
+  display: none;
+  padding: 10px 12px;
+  border-top: 1px solid var(--accent-bd);
+}
+
+.evidence-panel.expanded .evidence-panel-body {
+  display: block;
+}
+
+.evidence-quote {
+  margin: 6px 0;
+  padding: 8px 14px;
+  border-left: 3px solid var(--accent-bd);
+  color: var(--text);
+  font-size: 12.5px;
+  font-style: italic;
+  line-height: 1.65;
+  background: var(--surface);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+/* ── Tags / badges ────────────────────────────────────────── */
+.tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  padding: 2px 9px;
+  margin-top: 5px;
+}
+
+.tag-warn {
+  color: var(--warn);
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-border);
+}
+
+.tag-danger {
+  color: var(--danger);
+  background: var(--danger-bg);
+  border: 1px solid var(--danger-border);
+}
+
+.tag-rag {
+  color: var(--rag-color);
+  background: var(--rag-bg);
+  border: 1px solid var(--rag-border);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.tag-success {
+  color: var(--success);
+  background: var(--success-bg);
+  border: 1px solid #86efac;
+}
+
+/* ── Finding bullets ─────────────────────────────────────── */
+.finding-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 8px 0;
+}
+
+.finding-item {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-size: 13px;
+  line-height: 1.6;
+  padding: 8px 12px;
+  background: var(--surface-2);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+}
+
+.finding-check {
+  color: var(--success);
+  font-size: 14px;
+  font-weight: 700;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.finding-text {
+  flex: 1;
+  color: var(--text);
+}
+
+/* ── Comparison table ─────────────────────────────────────── */
+.comparison-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 10px 0;
+  font-size: 12.5px;
+}
+
+.comparison-table th {
+  background: linear-gradient(135deg, var(--accent-lt), var(--surface-2));
+  color: var(--accent);
+  text-align: left;
+  padding: 8px 12px;
+  border: 1px solid var(--accent-bd);
+  font-weight: 700;
+}
+
+.comparison-table td {
+  padding: 7px 12px;
+  border: 1px solid var(--border);
+  vertical-align: top;
+}
+
+/* ── Risk matrix ──────────────────────────────────────────── */
+.risk-high   { background: #fff1f2; color: #b91c1c; font-weight: 600; }
+.risk-medium { background: #fffbeb; color: #b45309; font-weight: 600; }
+.risk-low    { background: #f0fdf4; color: #15803d; font-weight: 600; }
+
+/* ── Numbered steps list ─────────────────────────────────── */
+.steps-list {
+  list-style: none;
+  counter-reset: step;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 8px 0;
+}
+
+.step-item {
+  counter-increment: step;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.step-num {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  min-width: 24px;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 50%;
+  font-size: 11px;
+  font-weight: 700;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* ── Timeline ─────────────────────────────────────────────── */
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: 10px 0;
+  position: relative;
+  padding-left: 24px;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 7px;
+  top: 12px;
+  bottom: 12px;
+  width: 2px;
+  background: var(--accent-bd);
+}
+
+.timeline-item {
+  position: relative;
+  padding: 6px 0 6px 20px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -17px;
+  top: 12px;
+  width: 10px;
+  height: 10px;
+  background: var(--accent);
+  border-radius: 50%;
+  border: 2px solid var(--surface);
+}
+
+/* ── Q&A format ───────────────────────────────────────────── */
+.qa-pair {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  margin: 6px 0;
+}
+
+.qa-question {
+  background: var(--surface-2);
+  padding: 8px 12px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text);
+  border-bottom: 1px solid var(--border);
+}
+
+.qa-answer {
+  padding: 8px 12px;
+  font-size: 12.5px;
+  color: var(--text);
+  line-height: 1.6;
+}

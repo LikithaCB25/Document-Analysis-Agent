@@ -1,0 +1,213 @@
+/* ============================================================
+   sidebar.css — Left sidebar: panels, knowledge base,
+                 doc list, core directives, report structure
+   ============================================================ */
+
+.app-sidebar {
+  width: 268px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-self: flex-start;
+  position: sticky;
+  top: 76px;
+  max-height: calc(100vh - 100px);
+  overflow-y: auto;
+  padding-right: 4px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+.app-sidebar::-webkit-scrollbar {
+  width: 4px;
+}
+
+.app-sidebar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.app-sidebar::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 4px;
+}
+
+/* ── Panel card ────────────────────────────────────────────── */
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: border-color var(--transition);
+}
+
+.panel:hover {
+  border-color: var(--border-strong);
+}
+
+.panel-head {
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-sub);
+  padding: 9px 14px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-2);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.panel-head-icon {
+  font-size: 13px;
+  line-height: 1;
+}
+
+.panel-body {
+  padding: 14px;
+}
+
+/* ── Doc list ───────────────────────────────────────────────── */
+.doc-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.doc-item {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 7px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--accent-lt);
+  border: 1px solid var(--accent-bd);
+  transition: background var(--transition);
+}
+
+.doc-item:hover {
+  background: var(--accent-bd);
+}
+
+.doc-item-icon {
+  flex-shrink: 0;
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+}
+
+.doc-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.doc-name {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.doc-meta {
+  display: block;
+  font-size: 10.5px;
+  color: var(--text-sub);
+  margin-top: 2px;
+}
+
+.doc-chunks-badge {
+  font-size: 9.5px;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 20px;
+  padding: 1px 6px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.doc-remove {
+  cursor: pointer;
+  color: var(--text-sub);
+  font-size: 16px;
+  line-height: 1;
+  padding: 0 2px;
+  border: none;
+  background: none;
+  border-radius: 4px;
+  transition: color var(--transition), background var(--transition);
+  flex-shrink: 0;
+}
+
+.doc-remove:hover {
+  color: var(--danger);
+  background: var(--danger-bg);
+}
+
+.no-docs {
+  font-size: 12px;
+  color: var(--text-sub);
+  text-align: center;
+  padding: 12px 0;
+  font-style: italic;
+}
+
+/* ── Rules list ─────────────────────────────────────────────── */
+.rule-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rule-item {
+  display: flex;
+  gap: 9px;
+  align-items: flex-start;
+  font-size: 12px;
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.rule-dot {
+  width: 6px;
+  height: 6px;
+  min-width: 6px;
+  background: var(--accent);
+  border-radius: 50%;
+  margin-top: 6px;
+  flex-shrink: 0;
+}
+
+/* ── Section list ───────────────────────────────────────────── */
+.section-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  counter-reset: sec;
+}
+
+.section-list li {
+  counter-increment: sec;
+  font-size: 12px;
+  color: var(--text-muted);
+  display: flex;
+  gap: 8px;
+  padding: 3px 0;
+}
+
+.section-list li::before {
+  content: counter(sec) ".";
+  color: var(--accent);
+  font-weight: 700;
+  flex-shrink: 0;
+  width: 16px;
+  font-size: 11px;
+}
